@@ -272,7 +272,7 @@ class Op_wavelet_atrous(Op):
                                             gcenter = (x - isl.origin[0], y - isl.origin[1])
                                             if not isl.mask_active[gcenter]:
                                                 gaus_id += 1
-                                                gcp = Gaussian(img, g.parameters[:], isl.island_id, gaus_id)
+                                                gcp = Gaussian(img, g.parameters[:], isl.island_id, gaus_id, isl_mod=getattr(g, 'isl_mod', ''))
                                                 gcp.gaus_num = gaus_id
                                                 gcp.wisland_id = g.island_id
                                                 gcp.jlevel = j
